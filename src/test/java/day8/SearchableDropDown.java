@@ -21,7 +21,7 @@ public class SearchableDropDown {
         driver.manage().window().maximize();
         driver.get("https://www.playwrightautomation.com/practice.html?utm_source=chatgpt.com#section-dropdowns");
         WebElement input= driver.findElement(By.xpath("//input[@id='sd-input']"));
-        List<String> searchTexts=List.of("java","python","selenium","Kos");
+        List<String> searchTexts=List.of("java","python","selenium");
         Actions action=new Actions(driver);
         for (String text:searchTexts){
             Thread.sleep(1000);
