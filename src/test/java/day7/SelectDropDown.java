@@ -21,8 +21,7 @@ public class SelectDropDown {
         Select countrySelect=new Select(countryDropDown);
         // selecting one option from dropdown
         countrySelect.selectByVisibleText("Canada");
-        countrySelect.selectByValue("usa");
-        countrySelect.selectByIndex(2);
+        countrySelect.deselectAll();
 
         //capturing all options in dropdown and getting the size
         List<WebElement> options= countrySelect.getOptions(); // webElement
