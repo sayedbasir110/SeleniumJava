@@ -32,6 +32,7 @@ public class SearchableDropDown {
             for (WebElement option:options){
                 if (option.getText().equalsIgnoreCase(text)) action.moveToElement(option).click().perform();
             }
+            driver.quit();
         }
 
 
