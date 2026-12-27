@@ -30,25 +30,11 @@ public class HandlingDatePicker2 {
         if (monthMap.get(month)==null) System.out.println("Invalid month");
         return monthMap.get(month);
     }
-    static void main() {
-        WebDriver driver = new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-        WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(10));
-        driver.manage().window().maximize();
-        driver.get("https://testautomationpractice.blogspot.com/");
-        // sending date through sendKeys
-        //driver.findElement(By.xpath("//*[@id='datepicker']")).sendKeys("02/21/2020");
-        driver.findElement(By.xpath("//*[@id='datepicker']")).click();
-
-        String targetMonth="August";
-        String targetYear="2028";
-        String targetDate="26";
+    static void setDate(WebDriver driver,String targetYear, String targetMonth, String targetDate){
         String currentMonth= driver.findElement(By.xpath("//span[@class='ui-datepicker-month']")).getText();
         String currentYear= driver.findElement(By.xpath("//span[@class='ui-datepicker-year']")).getText();
         YearMonth target = YearMonth.of(Integer.parseInt(targetYear),monthConverter(targetMonth));
         YearMonth current= YearMonth.of(Integer.parseInt(currentYear),monthConverter(currentMonth));
-
-
         while (!current.equals(target)){
             if (current.isBefore(target)){
                 driver.findElement(By.xpath("//span[text()='Next']")).click();
@@ -63,6 +49,23 @@ public class HandlingDatePicker2 {
         for (WebElement date:dates){
             if (date.getText().equals(targetDate)) date.click();
         }
+    }
+    static void main() {
+        WebDriver driver = new ChromeDriver();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        WebDriverWait wait= new WebDriverWait(driver,Duration.ofSeconds(10));
+        driver.manage().window().maximize();
+        driver.get("https://testautomationpractice.blogspot.com/");
+        // sending date through sendKeys
+        //driver.findElement(By.xpath("//*[@id='datepicker']")).sendKeys("02/21/2020");
+
+        driver.findElement(By.xpath("//*[@id='datepicker']")).click();
+
+        String targetMonth="September";
+        String targetYear="1999";
+        String targetDate="1";
+        setDate(driver,targetYear,targetMonth,targetDate);
+
 
 
     }
