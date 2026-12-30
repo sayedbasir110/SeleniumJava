@@ -25,8 +25,6 @@ public class JavaScriptExecutorDemo {
         WebElement emailInput= driver.findElement(By.xpath("//input[@id='email']"));
         WebElement startBtn= driver.findElement(By.xpath("//button[normalize-space()='START']"));
 
-
-
         // alternative to .sendKeys() --> arguments[0].setAttribute('attributeName','attributeNewValue')
         js.executeScript("arguments[0].setAttribute('value','Ali')",nameInput);
         js.executeScript("arguments[0].setAttribute('value','ali@gmail.com')",emailInput);
